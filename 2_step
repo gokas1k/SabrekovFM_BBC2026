@@ -1,0 +1,18 @@
+while(True):
+    a = int(input())
+    z = input()
+    b = int(input())
+
+    def minus(num1, num2):
+        return num1 - num2
+
+    def plus(num1, num2):
+        return num1 + num2
+
+    def umojit(num1, num2):
+        return num1 * num2
+
+    def delit(num1, num2):
+        return num1 / num2
+
+    print(minus(a, b))

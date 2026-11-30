@@ -1,0 +1,91 @@
+class Calculate:
+    def __init__(self):
+        self.result = None
+        
+    def menu(self): # это функция меню, чтобы выбирать действие
+        while True:
+            print("Выберите действие:")
+            print("1. Калькулятор")
+            print("2. Конвертер валют")
+            print("3. Выход")
+            choice = input("Введите номер действия: ")
+            if choice == '1':
+                self.calculate()
+            elif choice == '2':
+                self.valute_calculate()
+            elif choice == '3':
+                break
+    
+    def calculate(self): # это функция для обычного калькулятора
+        while True:
+
+            try:
+                a = input("Введите первое число: ")
+                a = float(a)
+            except ValueError:
+                print("Неверный ввод")
+                continue
+            
+            try:
+                b = input("Введите второе число: ")
+                b = float(b)
+            except ValueError:
+                print("Неверный ввод")
+                continue
+            
+            znak = input("Введите знак или 'q' для выхода: ")
+            if znak == 'q':
+                break
+            elif znak == '+':
+                self.result = a + b
+            elif znak == '-':
+                self.result = a - b
+            elif znak == '*':
+                self.result = a * b
+            elif znak == '/':
+                if b != 0:
+                    self.result = a / b
+                else:
+                    print("Деление на ноль")
+                    continue
+            elif znak == '%':
+                if b != 0:
+                    self.result = a % b
+                else:
+                    print("Деление на ноль")
+                    continue
+            elif znak == '**':
+                self.result = a ** b
+            else:
+                print("Неверный знак")
+                continue
+            
+            print("Результат:", calc.result)
+            
+    def valute_calculate(self): # это функция для калькулятора по конвертации валют
+        while True:
+            try:
+                a = input("Введите сумму в рублях или 'q' для выхода: ")
+                a = float(a)
+            except ValueError:
+                print("Неверный ввод")
+                continue
+            
+            if a == 'q':
+                break
+            b = input("Введите валюту: usd, eur, cny, kzt: ")
+            if b == 'usd':
+                self.result = round(a / 86.5857, 3)
+            elif b == 'eur':
+                self.result = round(a / 100.5693, 3)
+            elif b == 'cny':
+                self.result = round(a / 12.8849, 3)
+            elif b == 'kzt':
+                self.result = round(a / 0.189939, 3)
+            else:
+                print("Неверная валюта")
+                continue
+            print("Результат:", calc.result, "курс на 06.09.2026")
+
+calc = Calculate()
+calc.menu()

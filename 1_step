@@ -1,0 +1,15 @@
+a = int(input())
+znak = input()
+b = int(input())
+if znak == '+':
+    print(a, '+', b, '=', a+b)
+elif znak == '-':
+    print(a, '-', b, '=', a-b)
+elif znak == '*':
+    print(a, '*', b, '=', a*b)
+elif znak == '/':
+    print(a, '/', b, '=', a/b)
+    
+    
+def minus(a, znak, b):
+    print(a, '-', b, '=', a-b)
